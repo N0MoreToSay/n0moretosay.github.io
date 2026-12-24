@@ -1,7 +1,7 @@
 ---
 layout: home
 image: /assets/forest.jpg
-entries_layout: grid
+entries_layout: list
 posts_limit: 10
 ---
 {% if site.posts.size == 0 %}

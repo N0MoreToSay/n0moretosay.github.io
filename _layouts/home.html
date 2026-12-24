@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<main id="main">
+  {% include page-image.html %}
+  <div class="blog-column">
+    {% for post in site.posts limit: page.posts_limit %}
+      <a class="blog-row" href="{{ post.url | relative_url }}">
+        <span>{{ post.title | escape }}</span>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
+      </a>
+    {% endfor %}
+    {{ content }}
+  </div>
+</main>
