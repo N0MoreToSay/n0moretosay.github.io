@@ -1,6 +1,4 @@
 <header class="blog-bar">
-  {% assign brand_tag = 'div' %}
-  {% if page.layout == 'home' %}{% assign brand_tag = 'h1' %}{% endif %}
-  <{{ brand_tag }} class="blog-brand"><a class="blog-id" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></{{ brand_tag }}>
+  <div class="blog-brand"{% if page.layout == 'home' %} role="heading" aria-level="1"{% endif %}><a class="blog-id" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></div>
   {% include navigation.html %}
 </header>
