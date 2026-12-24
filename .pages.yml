@@ -1,0 +1,37 @@
+media:
+  input: assets/photos
+  output: /assets/photos
+  extensions: [jpg, jpeg, png, webp, gif, avif]
+content:
+  - name: posts
+    label: 博客
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+      - name: excerpt
+        label: 摘要
+        type: text
+      - name: image
+        label: 配图
+        type: object
+        fields:
+          - name: path
+            label: 文章封面
+            type: image
+            required: true
+          - name: thumbnail
+            label: 首页缩略图
+            type: image
+      - name: body
+        label: 正文
+        type: rich-text
+        required: true
