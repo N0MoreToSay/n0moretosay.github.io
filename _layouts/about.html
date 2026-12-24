@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<main id="main" class="blog-column profile">
+  <header class="profile-header">
+    <img src="{{ '/assets/avatar.jpg' | relative_url }}" width="104" height="104" alt="{{ site.title | escape }} 的头像">
+    <div>
+      <h1>{{ site.title | escape }}</h1>
+      <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>
+    </div>
+  </header>
+  <div class="e-content">{{ content }}</div>
+</main>

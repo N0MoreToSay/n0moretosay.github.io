@@ -71,4 +71,24 @@
   }
   .post-links { margin-top:36px; border-top:1px solid #dfe6e1; padding-top:12px; }
   .post-links a[rel="next"] { margin-left:auto; }
+  body, body :is(main, .blog-bar, .site-footer, main *, .site-footer *, .blog-bar *) {
+    color:#000;
+  }
+  .layout--home .blog-bar, .layout--home .blog-bar * { color:#fff; }
+  body a:any-link { color:inherit; text-decoration:none; }
+  body a:is(:hover,:focus-visible,:active,[aria-current="page"]):not(.blog-row),
+  body .blog-row:is(:hover,:focus-visible,:active) h2 {
+    color:inherit; text-decoration:underline; text-underline-offset:5px;
+    text-decoration-thickness:1px;
+  }
+  .profile-header { display:flex; align-items:center; gap:28px; }
+  .profile-header img { width:104px; aspect-ratio:1; border-radius:50%; object-fit:cover; }
+  .profile-header div { min-width:0; }
+  .profile-header a { font-size:16px; }
+  @media(max-width:480px) {
+    .profile-header { gap:16px; }
+    .profile-header img { width:72px; }
+    .profile-header a { font-size:14px; }
+    .blog-nav { gap:12px; }
+  }
 </style>
