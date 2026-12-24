@@ -5,9 +5,20 @@ layout: default
   {% include page-image.html %}
   <div class="blog-column">
     {% for post in site.posts limit: page.posts_limit %}
+      {% assign photo = post.image.thumbnail | default: post.image.path | default: post.image %}
+      {% unless photo %}{% if post.content contains '<img ' %}
+        {% assign photo = post.content | split: '<img ' | slice: 1 | first | split: 'src="' | last | split: '"' | first | replace: '&amp;', '&' %}
+      {% endif %}{% endunless %}
+      {% assign summary = post.excerpt | strip_html | strip | default: post.content | strip_html | normalize_whitespace | truncate: 110 %}
       <a class="blog-row" href="{{ post.url | relative_url }}">
-        <span>{{ post.title | escape }}</span>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
+        <div class="blog-copy">
+          <h2>{{ post.title | escape }}</h2>
+          {% if summary != empty %}<p>{{ summary | escape }}</p>{% endif %}
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
+        </div>
+        {% if photo and photo != empty %}
+          <img src="{{ photo | relative_url | escape }}" alt="" loading="lazy">
+        {% endif %}
       </a>
     {% endfor %}
     {{ content }}
