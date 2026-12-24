@@ -15,7 +15,7 @@
   .blog-nav { display:flex; gap:32px; font-size:15px; }
   .blog-nav a:hover { text-decoration:underline; text-underline-offset:6px; }
   .layout--home .blog-bar {
-    position:absolute; inset:0 0 auto; z-index:5; color:white; border:0;
+    position:relative; margin-bottom:-76px; z-index:5; color:white; border:0;
     box-shadow:none; text-shadow:0 1px 5px #14221b;
   }
   .layout--home .blog-bar::before {
@@ -54,6 +54,7 @@
   .blog-column img { max-width:100%; height:auto; }
   @media(max-width:600px) {
     .blog-bar { height:64px; }
+    .layout--home .blog-bar { margin-bottom:-64px; }
     .blog-column .blog-row img { width:30%; aspect-ratio:1; }
     .blog-copy p { font-size:14px; -webkit-line-clamp:2; }
     .post-meta { font-size:13px; gap:6px; }
