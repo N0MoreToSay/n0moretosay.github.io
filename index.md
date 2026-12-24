@@ -1,5 +1,6 @@
 ---
 layout: home
+image: /assets/forest.jpg
 entries_layout: grid
 posts_limit: 10
 ---
