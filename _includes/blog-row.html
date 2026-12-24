@@ -6,8 +6,8 @@
 <a class="blog-row" href="{{ post.url | relative_url }}">
   <div class="blog-copy">
     <h2>{{ post.title | escape }}</h2>
-    {% if summary != empty %}<p>{{ summary | escape }}</p>{% endif %}
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
+    {% if summary != empty %}<p>{{ summary | escape }}</p>{% endif %}
   </div>
   {% if photo and photo != empty %}
     <img src="{{ photo | relative_url | escape }}" alt="" loading="lazy">
